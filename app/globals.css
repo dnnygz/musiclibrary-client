@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 199.1 89.1% 48.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 199.1 89.1% 48.2%;
+    --radius: 0.75rem;
+    
+    /* Frutiger Aero Colors */
+    --aero-blue: #4A90E2;
+    --aero-blue-light: #5FB3EC;
+    --aero-green: #6BC6B8;
+    --aero-green-light: #7DD3C0;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Tahoma', 'Segoe UI', sans-serif;
+    position: relative;
+    min-height: 100vh;
+  }
+  
+  /* Nature Background - Frutiger Aero Style with Image */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-image: url('https://img.freepik.com/premium-vector/blue-green-blurry-background-image_961875-161746.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(1.5px);
+  }
+  
+  /* Subtle radial lighting effect overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+}
+
+/* Frutiger Aero Glassmorphism - More Transparent */
+.glass-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Glossy Button - Authentic Frutiger Aero */
+.btn-glossy {
+  background: linear-gradient(to bottom, 
+    #5FB3EC 0%, 
+    #4A90E2 50%, 
+    #3A7BC8 100%
+  );
+  color: white;
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-weight: 500;
+  box-shadow: 
+    0 4px 12px rgba(74, 144, 226, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-glossy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.3) 0%, 
+    transparent 100%
+  );
+  border-radius: 16px 16px 0 0;
+}
+
+.btn-glossy:hover {
+  box-shadow: 
+    0 6px 16px rgba(74, 144, 226, 0.5),
+    0 3px 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-glossy:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 8px rgba(74, 144, 226, 0.3),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Aero Input - Subtle Glass Effect */
+.input-aero {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid rgba(74, 144, 226, 0.3);
+  border-radius: 16px;
+  padding: 12px 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.input-aero:focus {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: #4A90E2;
+  box-shadow: 
+    0 4px 16px rgba(74, 144, 226, 0.2),
+    0 0 0 4px rgba(74, 144, 226, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  outline: none;
+}
+
+/* Text Shadow for Aero Style */
+.text-aero {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Glossy Green Button Variant */
+.btn-glossy-green {
+  background: linear-gradient(to bottom, 
+    #7DD3C0 0%, 
+    #6BC6B8 50%, 
+    #5AB5A5 100%
+  );
+  color: white;
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-weight: 500;
+  box-shadow: 
+    0 4px 12px rgba(107, 198, 184, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-glossy-green::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.3) 0%, 
+    transparent 100%
+  );
+  border-radius: 16px 16px 0 0;
+}
+
+.btn-glossy-green:hover {
+  box-shadow: 
+    0 6px 16px rgba(107, 198, 184, 0.5),
+    0 3px 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Floating Orbs Background - Subtle */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.4;
+  }
+  66% {
+    transform: translateY(10px) translateX(-10px);
+    opacity: 0.3;
+  }
+}
+
+.floating-orb {
+  animation: float 8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(74, 144, 226, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
